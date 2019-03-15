@@ -54,23 +54,26 @@ Initialized empty Git repository in /seqan3-infrastructure-tutorial/.git/
 
 Write a program that outputs "Hello World", call it `hello.cpp`, compile it and execute it.
 
-solution:
-    ```
-    > echo '
-    #include <iostream>
+<details>
+<summary>solution:</summary>
 
-    int main()
-    {
-        std::cout << "Hello World!\\n";
-        return 0;
-    }
-    ' > hello.cpp
+```
+> echo '
+#include <iostream>
 
-    > g++ hello.cpp -o hello
+int main()
+{
+    std::cout << "Hello World!\\n";
+    return 0;
+}
+' > hello.cpp
 
-    > ./hello
-    Hello World!
-    ```
+> g++ hello.cpp -o hello
+
+> ./hello
+Hello World!
+```
+</details>
 
 Git uses four states for a file:
 * **untracked** the repository does not know this file yet,
@@ -80,16 +83,19 @@ Git uses four states for a file:
 
 See with `git status` which state your **hello.cpp** has.
 
-solution:
-    ```
-    > git status
-    On branch master
-    Untracked files:
-      (use "git add <file>..." to include in what will be committed)
+<details>
+<summary>solution:</summary>
 
-        hello.cpp
-        hello
-    ```
+```
+> git status
+On branch master
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+    hello.cpp
+    hello
+```
+</details>
 
 As you can see the file **hello.cpp** is not tracked yet.
 
@@ -104,19 +110,22 @@ We now stage the file.
 
 See again which state your **hello.cpp** has.
 
-solution:
-    ```
-    On branch master
-    Changes to be committed:
-      (use "git reset HEAD <file>..." to unstage)
+<details>
+<summary>solution:</summary>
 
-    	new file:   hello.cpp
+```
+On branch master
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
 
-    Untracked files:
-      (use "git add <file>..." to include in what will be committed)
+	new file:   hello.cpp
 
-        hello
-    ```
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+
+    hello
+```
+</details>
 
 We will now commit the changes, which basically means that we create a
 restore-point.
@@ -137,45 +146,54 @@ multiple files (or changes to existing ones) and committed them in one batch.
 Create a second hello world program, named **hello2.cpp** and change the
 phrase of **hello.cpp** to "Hi Folks!".
 
-solution:
-    ```
-    > cp hello{,2}.cpp
-    > echo '
-    #include <iostream>
+<details>
+<summary>solution:</summary>
 
-    int main()
-    {
-        std::cout << "Hi Folks!\\n";
-        return 0;
-    }
-    ' > hello.cpp
-    ```
+```
+> cp hello{,2}.cpp
+> echo '
+#include <iostream>
+
+int main()
+{
+    std::cout << "Hi Folks!\\n";
+    return 0;
+}
+' > hello.cpp
+```
+</details>
 
 Stage the file and then commit the changes. (See with git status how the
 status changes.)
 
-solution:
-    ```
-    > git add hello.cpp hello2.cpp
-    > git commit -m 'Add second hello world example and change first hello world example'
-    [master 566333c] Add second hello world example and change first hello world example
-     2 files changed, 9 insertions(+), 1 deletion(-)
-     create mode 100644 hello2.cpp
-    ```
+<details>
+<summary>solution:</summary>
+
+```
+> git add hello.cpp hello2.cpp
+> git commit -m 'Add second hello world example and change first hello world example'
+[master 566333c] Add second hello world example and change first hello world example
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+ create mode 100644 hello2.cpp
+```
+</details>
 
 ### Remove the second file
 
 Remove the **hello2.cpp** file with `git rm` and commit the changes.
 
-solution:
-    ```
-    > git rm hello2.cpp
-    rm 'hello2.cpp'
-    > git commit -m 'Remove second hello world example'
-    [master 12ee27c] Remove second hello world example
-     1 file changed, 7 deletions(-)
-     delete mode 100644 hello2.cpp
-    ```
+<details>
+<summary>solution:</summary>
+
+```
+> git rm hello2.cpp
+rm 'hello2.cpp'
+> git commit -m 'Remove second hello world example'
+[master 12ee27c] Remove second hello world example
+ 1 file changed, 7 deletions(-)
+ delete mode 100644 hello2.cpp
+```
+</details>
 
 ### Work on a different branch
 
@@ -220,22 +238,26 @@ now missing.
 Then create a new branch `new-feature2` and create a new file `hello3.cpp`.
 After that commit everything.
 
-solution:
-    ```
-    > git checkout master
-    Switched to branch 'master'
+<details>
+<summary>solution:</summary>
 
-    > git checkout -b new-feature2 # is a shortcut for create branch + checkout
-    Switched to a new branch 'new-feature2'
+```
+> git checkout master
+Switched to branch 'master'
 
-    > cp hello{,3}.cpp
+> git checkout -b new-feature2 # is a shortcut for create branch + checkout
+Switched to a new branch 'new-feature2'
 
-    > git add hello3.cpp
-    > git commit -m "Add third hello world example"
-    [new-feature2 213ebc2] Add third hello world example
-     1 file changed, 7 insertions(+)
-     create mode 100644 hello3.cpp
-    ```
+> cp hello{,3}.cpp
+
+> git add hello3.cpp
+> git commit -m "Add third hello world example"
+[new-feature2 213ebc2] Add third hello world example
+ 1 file changed, 7 insertions(+)
+ create mode 100644 hello3.cpp
+```
+
+</details>
 
 ### Get changes from new-feature and new-feature2 into master
 
@@ -244,32 +266,38 @@ master. For this we will use `git merge`.
 
 First checkout to `master` and then merge both feature branches.
 
-solution:
-    ```
-    > git checkout master
-    Switched to branch 'master'
+<details>
+<summary>solution:</summary>
 
-    > git merge new-feature new-feature2 # You can also merge them separately
-    Fast-forwarding to: new-feature
-    Trying simple merge with new-feature2
-    Merge made by the 'octopus' strategy.
-     hello2.cpp | 7 +++++++
-     hello3.cpp | 8 ++++++++
-     2 files changed, 15 insertions(+)
-     create mode 100644 hello2.cpp
-     create mode 100644 hello3.cpp
-    ```
+```
+> git checkout master
+Switched to branch 'master'
+
+> git merge new-feature new-feature2 # You can also merge them separately
+Fast-forwarding to: new-feature
+Trying simple merge with new-feature2
+Merge made by the 'octopus' strategy.
+ hello2.cpp | 7 +++++++
+ hello3.cpp | 8 ++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 hello2.cpp
+ create mode 100644 hello3.cpp
+```
+</details>
 
 ### Delete old branches
 
 Use `git branch -d` to delete old branches.
 
-solution:
-    ```
-    > git branch -d new-feature new-feature2
-    Deleted branch new-feature (was 5fe4492).
-    Deleted branch new-feature2 (was ec0eeed).
-    ```
+<details>
+<summary>solution:</summary>
+
+```
+> git branch -d new-feature new-feature2
+Deleted branch new-feature (was 5fe4492).
+Deleted branch new-feature2 (was ec0eeed).
+```
+</details>
 
 ### Fork, Pull and Push to remote repository
 
@@ -290,21 +318,24 @@ remote: Total 16 (delta 4), reused 16 (delta 4), pack-reused 0
 
 Be creative and commit some changes on a new branch `remote`.
 
-solution:
-    ```
-    > git checkout -b remote
-    Switched to a new branch 'remote'
+<details>
+<summary>solution:</summary>
 
-    > git rm hello2.cpp hello3.cpp
-    rm 'hello2.cpp'
-    rm 'hello3.cpp'
+```
+> git checkout -b remote
+Switched to a new branch 'remote'
 
-    > git commit -m 'revert changes'
-    [master 865e0c0] revert changes
-     2 files changed, 15 deletions(-)
-     delete mode 100644 hello2.cpp
-     delete mode 100644 hello3.cpp
-    ```
+> git rm hello2.cpp hello3.cpp
+rm 'hello2.cpp'
+rm 'hello3.cpp'
+
+> git commit -m 'revert changes'
+[master 865e0c0] revert changes
+ 2 files changed, 15 deletions(-)
+ delete mode 100644 hello2.cpp
+ delete mode 100644 hello3.cpp
+```
+</details>
 
 After that publish your changes to your remote repository.
 
@@ -361,36 +392,41 @@ version by calling `cmake --version`.
 
 Create a folder named `build` and generate the makefiles by using `cmake <source-dir>`.
 
-solution:
-    If you are stuck you can checkout solution01.
-    ```
-    > mkdir build
-    > cd build
-    > cmake ..
-    -- The CXX compiler identification is GNU 8.2.1
-    -- Check for working CXX compiler: /usr/bin/c++
-    -- Check for working CXX compiler: /usr/bin/c++ -- works
-    -- Detecting CXX compiler ABI info
-    -- Detecting CXX compiler ABI info - done
-    -- Detecting CXX compile features
-    -- Detecting CXX compile features - done
-    -- Configuring done
-    -- Generating done
-    -- Build files have been written to: /seqan3-infrastructure-tutorial/build
-    ```
+<details>
+<summary>solution:</summary>
+If you are stuck you can checkout solution01.
+```
+> mkdir build
+> cd build
+> cmake ..
+-- The CXX compiler identification is GNU 8.2.1
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /seqan3-infrastructure-tutorial/build
+```
+</details>
 
 Then build the executable `hello` and execute it.
 
-solution:
-    ```
-    > make
-    Scanning dependencies of target hello
-    [ 50%] Building CXX object CMakeFiles/hello.dir/hello.cpp.o
-    [100%] Linking CXX executable hello
-    [100%] Built target hello
-    > ./hello
-    Hi Folks!
-    ```
+<details>
+<summary>solution:</summary>
+
+```
+> make
+Scanning dependencies of target hello
+[ 50%] Building CXX object CMakeFiles/hello.dir/hello.cpp.o
+[100%] Linking CXX executable hello
+[100%] Built target hello
+> ./hello
+Hi Folks!
+```
+</details>
 
 We suggest to read https://cmake.org/cmake/help/latest/ to find the available
 commands and how to use them.
@@ -410,43 +446,45 @@ long factorial(long n); // compute n!
 
 Please only look at the solution if you have problems to proceed.
 
-solution:
-    If you are stuck you can checkout solution02.
+<details>
+<summary>solution:</summary>
+If you are stuck you can checkout solution02.
 
-    ```c++
-    // factorial.hpp
-    #pragma once
+```c++
+// factorial.hpp
+#pragma once
 
-    long factorial(long n)
-    {
-        return n == 1 ? 1 : n * factorial(n-1);
-    }
-    ```
+long factorial(long n)
+{
+    return n == 1 ? 1 : n * factorial(n-1);
+}
+```
 
-    ```c++
-    // factorial.cpp
-    #include <iostream>
-    #include "factorial.hpp"
+```c++
+// factorial.cpp
+#include <iostream>
+#include "factorial.hpp"
 
-    int main()
-    {
-        long n;
-        std::cout << "n is ";
-        std::cin >> n;
+int main()
+{
+    long n;
+    std::cout << "n is ";
+    std::cin >> n;
 
-        long fac = factorial(n);
-        std::cout << "The factorial of " << n << " is " << fac << ".\n";
-    }
-    ```
+    long fac = factorial(n);
+    std::cout << "The factorial of " << n << " is " << fac << ".\n";
+}
+```
 
-    ```cmake
-    # CMakeLists.txt
-    cmake_minimum_required (VERSION 3.2)
-    project (seqan3_infrastructure_tutorial CXX)
+```cmake
+# CMakeLists.txt
+cmake_minimum_required (VERSION 3.2)
+project (seqan3_infrastructure_tutorial CXX)
 
-    add_executable(hello hello.cpp)
-    add_executable(factorial factorial.cpp)
-    ```
+add_executable(hello hello.cpp)
+add_executable(factorial factorial.cpp)
+```
+</details>
 
 ## Unit tests
 
@@ -531,10 +569,13 @@ Total Test time (real) =   0.00 sec
 First clone https://github.com/google/googletest in your
 `seqan3-infrastructure-tutorial` folder.
 
-solution:
-    ```
-    git clone https://github.com/google/googletest
-    ```
+<details>
+<summary>solution:</summary>
+
+```
+git clone https://github.com/google/googletest
+```
+</details>
 
 Change you CMake file like so:
 
@@ -571,30 +612,33 @@ TEST(factorial, normal)
 // note that main is missing
 ```
 
-solution:
-    ```c++
-    #include "gtest/gtest.h"
-    #include "factorial.hpp"
+<details>
+<summary>solution:</summary>
 
-    TEST(factorial, normal)
-    {
-        EXPECT_EQ(factorial(1), 1);
-        EXPECT_EQ(factorial(2), 2);
-        EXPECT_EQ(factorial(3), 6);
-        EXPECT_EQ(factorial(4), 24);
-        EXPECT_EQ(factorial(10), 3628800);
-    }
+```c++
+#include "gtest/gtest.h"
+#include "factorial.hpp"
 
-    TEST(factorial, zero)
-    {
-        EXPECT_EQ(factorial(0), 1);
-    }
+TEST(factorial, normal)
+{
+    EXPECT_EQ(factorial(1), 1);
+    EXPECT_EQ(factorial(2), 2);
+    EXPECT_EQ(factorial(3), 6);
+    EXPECT_EQ(factorial(4), 24);
+    EXPECT_EQ(factorial(10), 3628800);
+}
 
-    TEST(factorial, negative_numbers)
-    {
-        EXPECT_EQ(factorial(-1), -1);
-    }
-    ```
+TEST(factorial, zero)
+{
+    EXPECT_EQ(factorial(0), 1);
+}
+
+TEST(factorial, negative_numbers)
+{
+    EXPECT_EQ(factorial(-1), -1);
+}
+```
+</details>
 
 Build and execute your test case.
 
