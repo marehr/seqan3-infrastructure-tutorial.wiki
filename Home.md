@@ -395,6 +395,7 @@ Create a folder named `build` and generate the makefiles by using `cmake <source
 <details>
 <summary>solution:</summary>
 If you are stuck you can checkout solution01.
+
 ```
 > mkdir build
 > cd build
